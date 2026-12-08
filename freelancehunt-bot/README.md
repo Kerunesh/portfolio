@@ -27,7 +27,7 @@
 Потрібен Python 3.8+.
 
 ```bash
-git clone https://github.com/h3yskill-boop/portfolio.git
+git clone https://github.com/Kerunesh/portfolio.git
 cd portfolio/freelancehunt-bot
 cp config.example.json config.json      # Windows: copy config.example.json config.json
 ```
