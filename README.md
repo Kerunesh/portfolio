@@ -33,8 +33,13 @@ Telegram-бот для автоматичного моніторингу нов�
 
 ![Лендінг для сервісу ремонту](./handyman/shot-desktop-hero.png)
 
+### 8. [Studio Booking — розклад і абонементи](./studio-booking)
+Веб-додаток для танцювальної чи фітнес-студії: клієнти входять за номером телефону, записуються на заняття за абонементом і скасовують запис, а адміністратор веде розклад кількох залів, відмічає відвідування, видає абонементи й бачить статистику заповненості. FastAPI + SQLite + Vanilla JS, 37 тестів на правила запису й абонементів.
+
+![Розклад і абонементи для студії](./studio-booking/shot-schedule.png)
+
 ## 🛠 Стек технологій
-- **Backend & Automation:** Python (aiogram, BeautifulSoup, requests, pandas).
+- **Backend & Automation:** Python (FastAPI, aiogram, BeautifulSoup, requests, pandas), SQLite.
 - **Frontend:** HTML5, CSS3 (Flexbox/Grid, Variables), Vanilla JavaScript.
 - **Analytics & E-commerce:** Google Tag Manager, GA4, Google Ads conversions, Google Merchant Center, Schema.org.
 - **Tools:** Git, GitHub, VS Code.
