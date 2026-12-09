@@ -1,0 +1,6 @@
+﻿studio.db*
+*.db-shm
+*.db-wal
+.venv/
+.pytest_cache/
+__pycache__/
