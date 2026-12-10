@@ -38,9 +38,15 @@ Telegram-бот для автоматичного моніторингу нов�
 
 ![Розклад і абонементи для студії](./studio-booking/shot-schedule.png)
 
+### 9. [RTS Controls Demo — Unity / C#](./unity-rts-demo)
+Демо керування військом у стратегії реального часу на Unity 6: виділення рамкою та кліком, групи Ctrl+1..9, рух строєм через NavMesh з нахилом за рельєфом, атака з автоціллю, RTS-камера й інтерактивна мінікарта. Світ збирається з коду, без чужих ассетів. **[▶ Грати в браузері](https://kerunesh.github.io/portfolio/rts/)**
+
+![RTS-керування на Unity](./unity-rts-demo/docs/demo.gif)
+
 ## 🛠 Стек технологій
 - **Backend & Automation:** Python (FastAPI, aiogram, BeautifulSoup, requests, pandas), SQLite.
 - **Frontend:** HTML5, CSS3 (Flexbox/Grid, Variables), Vanilla JavaScript.
+- **Gamedev:** Unity 6, C#, NavMesh, WebGL.
 - **Analytics & E-commerce:** Google Tag Manager, GA4, Google Ads conversions, Google Merchant Center, Schema.org.
 - **Tools:** Git, GitHub, VS Code.
 

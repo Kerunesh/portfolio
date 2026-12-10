@@ -1,0 +1,14 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uilds/
+/[Rr]ecordings/
+*.csproj
+*.sln
+.vs/
+.idea/
+*.pidb
+*.userprefs
