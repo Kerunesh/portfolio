@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бронювання вимосток — демо</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#1d2a27;--mut:#6b7a76;--line:#e2e8e6;--free:#2f9e6b;--busy:#c3cbc8;--sel:#1f6feb;--gold:#d39b16;--water1:#7cc3df;--water2:#4a9bc2;--grass:#d7ead0}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:#16352c;color:#fff}
+header h1{font-size:18px;margin:0;font-weight:600}header .sub{opacity:.7;font-size:13px}
+.tabs{margin-left:auto;display:flex;background:#0f2720;border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;color:#cfe3dc;padding:8px 16px;border-radius:8px;font:inherit;cursor:pointer}
+.tabs button.on{background:#fff;color:#16352c;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:20px 24px}
+.view{display:none}.view.on{display:block}
+.row{display:flex;gap:20px;align-items:flex-start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.days{display:flex;gap:6px}
+.day{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;text-align:center;cursor:pointer;min-width:58px}
+.day b{display:block;font-size:16px}.day span{font-size:11px;color:var(--mut)}
+.day.on{border-color:var(--sel);background:#eaf2ff}.day.we span{color:#b4541b}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--sel);color:#fff}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+svg .pl{cursor:pointer;transition:transform .15s}
+svg .pl rect{stroke:#fff;stroke-width:2}
+svg .pl.free rect{fill:var(--free)}svg .pl.busy rect{fill:var(--busy)}svg .pl.busy{cursor:not-allowed}
+svg .pl.hold rect{fill:#e9a23b}
+svg .pl.sel rect{fill:var(--sel)}svg .pl.prem rect{stroke:var(--gold);stroke-width:3}
+svg .pl text{fill:#fff;font:600 12px system-ui;pointer-events:none}
+svg .pl.busy text{fill:#7d8784}
+svg .pl.free:hover rect{filter:brightness(1.12)}
+.side{width:340px;flex:none}
+.side h3{margin:0 0 6px;font-size:17px}.mut{color:var(--mut);font-size:13px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.btn{display:block;width:100%;margin-top:14px;border:0;background:var(--free);color:#fff;padding:11px;border-radius:10px;font:600 15px system-ui;cursor:pointer}
+.btn.blue{background:var(--sel)}.btn:disabled{opacity:.5;cursor:default}
+.empty{text-align:center;padding:30px 10px;color:var(--mut)}
+.timer{background:#fff6e6;border:1px solid #f1d39a;color:#8a5a00;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:10px}
+.ok{background:#e8f7ef;border:1px solid #b5e3c9;color:#17663f;border-radius:10px;padding:12px;margin-top:10px}
+.modal{position:fixed;inset:0;background:rgba(10,25,20,.45);display:none;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.pay{width:380px;background:#fff;border-radius:16px;padding:22px}
+.pay h3{margin:0 0 4px}.cardnum{letter-spacing:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600}
+.t-ok{background:#e3f6ec;color:#17663f}.t-wait{background:#fff2dc;color:#8a5a00}.t-no{background:#fde8e6;color:#a3281b}.t-gray{background:#eef1f0;color:#5d6b67}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:13px}
+.set{display:grid;grid-template-columns:1fr 110px;gap:8px 12px;align-items:center;font-size:14px}
+.set input{padding:6px 8px}
+.new{animation:fl 1.6s ease}@keyframes fl{0%{background:#dff0ff}100%{background:transparent}}
+.demo-badge{position:fixed;right:14px;bottom:12px;background:#16352c;color:#fff;font-size:12px;padding:5px 10px;border-radius:8px;opacity:.8}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🎣 Озеро · бронювання вимосток</h1><div class="sub">Схема «як у кінотеатрі» · 42 вимостки · передоплата онлайн</div></div>
+  <div class="tabs"><button id="tGuest" class="on">Для гостя</button><button id="tAdmin">Для адміністратора</button></div>
+</header>
+
+<main>
+<section id="vGuest" class="view on">
+  <div class="controls">
+    <div class="days" id="days"></div>
+    <div class="seg" id="period"><button data-p="day" class="on">День 6:00–20:00</button><button data-p="night">Ніч 20:00–6:00</button><button data-p="full">Доба</button></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1">
+      <svg id="lake" viewBox="0 0 760 470" width="100%"></svg>
+      <div class="legend"><span><i style="background:var(--free)"></i>Вільна</span><span><i style="background:var(--busy)"></i>Зайнята</span><span><i style="background:#e9a23b"></i>Очікує оплати</span><span><i style="background:var(--sel)"></i>Ваш вибір</span><span><i style="background:#fff;border:3px solid var(--gold)"></i>Преміум-місце</span></div>
+    </div>
+    <div class="card side" id="side"><div class="empty">Оберіть вільну вимостку на схемі,<br>щоб побачити ціну і забронювати</div></div>
+  </div>
+</section>
+
+<section id="vAdmin" class="view">
+  <div class="stats">
+    <div class="card stat"><b id="sBooked">0</b><span>броней на обраний день</span></div>
+    <div class="card stat"><b id="sPaid">0 ₴</b><span>передоплат отримано</span></div>
+    <div class="card stat"><b id="sWait">0</b><span>очікують оплати</span></div>
+    <div class="card stat"><b id="sFree">0</b><span>вимосток вільні весь день</span></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1">
+      <h3 style="margin:0 0 10px">Журнал бронювань · <span id="aDate"></span></h3>
+      <table><thead><tr><th>Вимостка</th><th>Гість</th><th>Період</th><th>Передоплата</th><th>Приїзд</th></tr></thead><tbody id="jr"></tbody></table>
+    </div>
+    <div class="card side">
+      <h3>Правила бронювання</h3>
+      <div class="mut" style="margin-bottom:10px">Змінюються тут, без програміста</div>
+      <div class="set">
+        <span>Ціна: день, ₴</span><input id="cDay" type="number" value="400">
+        <span>Ціна: ніч, ₴</span><input id="cNight" type="number" value="350">
+        <span>Ціна: доба, ₴</span><input id="cFull" type="number" value="650">
+        <span>Надбавка преміум, %</span><input id="cPrem" type="number" value="25">
+        <span>Передоплата, %</span><input id="cPre" type="number" value="50">
+        <span>Тримати місце без оплати, хв</span><input id="cHold" type="number" value="15">
+        <span>Повернення, якщо скасував за, год</span><input id="cRef" type="number" value="48">
+        <span>У вихідні тільки доба</span><input id="cWe" type="checkbox" style="width:auto;justify-self:start">
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="payM"><div class="pay">
+  <h3>Передоплата</h3><div class="mut" id="payInfo"></div>
+  <label>Номер картки</label><input class="cardnum" value="4111 1111 1111 1111" readonly>
+  <div style="display:flex;gap:10px"><div style="flex:1"><label>Термін</label><input value="12/28" readonly></div><div style="flex:1"><label>CVV</label><input value="•••" readonly></div></div>
+  <button class="btn blue" id="payBtn">Оплатити</button>
+  <div class="mut" style="margin-top:8px;text-align:center">Демо: справжня оплата не проводиться</div>
+</div></div>
+<div class="demo-badge">ДЕМО</div>
+
+<script>
+const N=42, PRE=[1,2,3,20,21,22,41,42];
+const names=["Олег К.","Ігор М.","Сергій П.","Андрій Т.","Василь Р.","Микола Д.","Тарас Л.","Роман Б.","Петро Г.","Юрій С.","Віктор Н.","Богдан Ф.","Дмитро Я.","Олександр Ч.","Степан В.","Іван Ш."];
+const $=s=>document.querySelector(s);
+const st={day:0,period:'day',sel:null,bookings:{}};
+function rnd(seed){let x=Math.sin(seed)*10000;return x-Math.floor(x)}
+const today=new Date(2026,11,19);
+const dates=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const fmt=d=>d.toLocaleDateString('uk-UA',{day:'numeric',month:'long'});
+function rules(){return{day:+$('#cDay').value,night:+$('#cNight').value,full:+$('#cFull').value,prem:+$('#cPrem').value,pre:+$('#cPre').value,hold:+$('#cHold').value,ref:+$('#cRef').value,we:$('#cWe').checked}}
+const PN={day:'День',night:'Ніч',full:'Доба'};
+// seed bookings
+dates.forEach((d,di)=>{const we=[0,6].includes(d.getDay());const arr=[];
+  for(let n=1;n<=N;n++){const r=rnd(di*97+n*13);const lim=we?0.62:0.33;
+    if(r<lim){const p=r<lim*0.45?'full':(r<lim*0.75?'day':'night');const s=rnd(n*7+di)<0.12?'wait':'paid';
+      arr.push({n,p,g:names[(n+di)%names.length],s,arr:s==='paid'?(rnd(n+di*3)<0.7?'yes':'pending'):'-'})}}
+  st.bookings[di]=arr});
+function conflict(a,b){return a==='full'||b==='full'||a===b}
+function status(n){const b=st.bookings[st.day].find(x=>x.n===n&&conflict(x.p,st.period));return b?(b.s==='wait'?'hold':'busy'):'free'}
+function price(n){const R=rules();let p=R[st.period];if(PRE.includes(n))p=Math.round(p*(1+R.prem/100));return p}
+// lake layout
+function layout(){const cx=380,cy=232,rx=330,ry=200,M=2000,pts=[],cum=[0];let prev=null;
+  const at=t=>[cx+Math.cos(t)*rx,cy+Math.sin(t)*ry];
+  for(let i=0;i<=M;i++){const p=at(-Math.PI/2+i/M*Math.PI*2);if(prev)cum.push(cum[cum.length-1]+Math.hypot(p[0]-prev[0],p[1]-prev[1]));prev=p}
+  const L=cum[M];let j=0;
+  for(let k=0;k<N;k++){const tgt=(k+0.5)/N*L;while(cum[j]<tgt)j++;const t=-Math.PI/2+j/M*Math.PI*2;const [x,y]=at(t);
+    const a=Math.atan2(Math.sin(t)*rx,Math.cos(t)*ry)*180/Math.PI+90;pts.push({n:k+1,x,y,a})}return pts}
+const P=layout();
+function drawLake(){const svg=$('#lake');let h=`<defs><radialGradient id="w" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="var(--water1)"/><stop offset="1" stop-color="var(--water2)"/></radialGradient></defs>
+<rect x="0" y="0" width="760" height="470" rx="14" fill="var(--grass)"/>
+<ellipse cx="380" cy="235" rx="300" ry="178" fill="url(#w)"/>
+<text x="380" y="228" text-anchor="middle" fill="#fff" opacity=".85" font-size="22" font-weight="600">Озеро</text>
+<text x="380" y="252" text-anchor="middle" fill="#fff" opacity=".7" font-size="13">натисніть на вільну вимостку</text>
+<rect x="10" y="436" width="74" height="24" rx="5" fill="#8a6a43"/><text x="47" y="452" text-anchor="middle" fill="#fff" font-size="12">🚗 В'їзд</text>`;
+  P.forEach(p=>{const s=status(p.n);const cls=['pl',s,st.sel===p.n?'sel':'',PRE.includes(p.n)?'prem':''].join(' ');
+    h+=`<g class="${cls}" data-n="${p.n}" transform="translate(${p.x},${p.y}) rotate(${p.a})"><rect x="-15" y="-11" width="30" height="22" rx="5"/><text text-anchor="middle" y="4" transform="rotate(${-p.a})">${p.n}</text></g>`});
+  svg.innerHTML=h;
+  svg.querySelectorAll('.pl').forEach(g=>g.onclick=()=>pick(+g.dataset.n))}
+function drawDays(){$('#days').innerHTML=dates.map((d,i)=>{const we=[0,6].includes(d.getDay());return `<div class="day ${i===st.day?'on':''} ${we?'we':''}" data-i="${i}"><b>${d.getDate()}</b><span>${d.toLocaleDateString('uk-UA',{weekday:'short'})}</span></div>`}).join('');
+  document.querySelectorAll('.day').forEach(e=>e.onclick=()=>{st.day=+e.dataset.i;st.sel=null;render()})}
+function pick(n){if(status(n)!=='free')return;st.sel=n;render()}
+let holdT=null;
+function drawSide(){const s=$('#side');if(!st.sel){s.innerHTML='<div class="empty">Оберіть вільну вимостку на схемі,<br>щоб побачити ціну і забронювати</div>';return}
+  const R=rules(),p=price(st.sel),pre=Math.round(p*R.pre/100);
+  if(R.we&&[0,6].includes(dates[st.day].getDay())&&st.period!=='full'){s.innerHTML=`<h3>Вимостка №${st.sel}</h3><div class="timer">У вихідні вимостки бронюються тільки на добу. Оберіть «Доба» вгорі.</div>`;return}
+  s.innerHTML=`<h3>Вимостка №${st.sel}${PRE.includes(st.sel)?' <span class="tag t-wait">преміум</span>':''}</h3><div class="mut">${fmt(dates[st.day])} · ${PN[st.period]}</div>
+  <div style="margin-top:10px"><div class="kv"><span>Вартість</span><b>${p} ₴</b></div><div class="kv"><span>Передоплата ${R.pre}%</span><b>${pre} ₴</b></div><div class="kv"><span>Решта на місці</span><span>${p-pre} ₴</span></div></div>
+  <label>Ім'я</label><input id="gName" placeholder="Як до вас звертатися">
+  <label>Номер для підтвердження</label><input id="gPhone" placeholder="+380">
+  <button class="btn" id="goPay">Перейти до передоплати ${pre} ₴</button>
+  <div class="mut" style="margin-top:8px">Безкоштовне скасування за ${R.ref} год до заїзду</div>`;
+  $('#goPay').onclick=()=>startPay(pre)}
+function startPay(pre){const R=rules();const nm=$('#gName').value||'Гість';
+  st.bookings[st.day].push({n:st.sel,p:st.period,g:nm,s:'wait',arr:'-',fresh:true});
+  let left=R.hold*60;const s=$('#side');
+  s.insertAdjacentHTML('beforeend',`<div class="timer" id="tm">Місце утримується за вами ще <b id="tmv"></b>. Без оплати воно стане вільним автоматично.</div>`);
+  const tick=()=>{$('#tmv')&&( $('#tmv').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'));left--};tick();clearInterval(holdT);holdT=setInterval(tick,1000);
+  $('#payInfo').textContent=`Вимостка №${st.sel} · ${fmt(dates[st.day])} · ${PN[st.period]} · ${pre} ₴`;
+  setTimeout(()=>$('#payM').classList.add('on'),700);drawLake()}
+$('#payBtn').onclick=()=>{const b=st.bookings[st.day].find(x=>x.fresh&&x.s==='wait');if(b){b.s='paid';b.arr='pending'}
+  clearInterval(holdT);$('#payM').classList.remove('on');const n=st.sel;st.sel=null;drawLake();
+  $('#side').innerHTML=`<h3>Бронь підтверджена ✅</h3><div class="ok">Вимостка №${n}, ${fmt(dates[st.day])}, ${PN[b.p].toLowerCase()}.<br>Передоплату отримано, підтвердження надіслано гостю.</div>
+  <div class="mut" style="margin-top:12px">За добу до заїзду бот спитає, чи гість приїде. Якщо він не відповість, адміністратор отримає сповіщення.</div>
+  <button class="btn blue" id="more">Забронювати ще одну</button>`;$('#more').onclick=()=>drawSide()};
+function drawAdmin(){const R=rules();const list=[...st.bookings[st.day]].sort((a,b)=>a.n-b.n);
+  $('#aDate').textContent=fmt(dates[st.day]);
+  const pr=b=>{let p=R[b.p];if(PRE.includes(b.n))p=Math.round(p*(1+R.prem/100));return Math.round(p*R.pre/100)};
+  $('#jr').innerHTML=list.map(b=>`<tr class="${b.fresh?'new':''}"><td><b>№${b.n}</b>${PRE.includes(b.n)?' <span class="mut">преміум</span>':''}</td><td>${b.g}</td><td>${PN[b.p]}</td>
+   <td>${b.s==='paid'?`<span class="tag t-ok">${pr(b)} ₴ оплачено</span>`:`<span class="tag t-wait">очікує, ${R.hold} хв</span>`}</td>
+   <td>${b.arr==='yes'?'<span class="tag t-ok">підтвердив</span>':b.arr==='pending'?'<span class="tag t-gray">нагадування надіслано</span>':'<span class="mut">—</span>'}</td></tr>`).join('');
+  const busy=new Set(list.map(b=>b.n));
+  $('#sBooked').textContent=list.length;$('#sPaid').textContent=list.filter(b=>b.s==='paid').reduce((a,b)=>a+pr(b),0).toLocaleString('uk-UA')+' ₴';
+  $('#sWait').textContent=list.filter(b=>b.s==='wait').length;$('#sFree').textContent=N-busy.size}
+function render(){drawDays();drawLake();drawSide();drawAdmin()}
+document.querySelectorAll('#period button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#period button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.period=b.dataset.p;st.sel=null;render()});
+$('#tGuest').onclick=()=>{$('#tGuest').classList.add('on');$('#tAdmin').classList.remove('on');$('#vGuest').classList.add('on');$('#vAdmin').classList.remove('on')};
+$('#tAdmin').onclick=()=>{$('#tAdmin').classList.add('on');$('#tGuest').classList.remove('on');$('#vAdmin').classList.add('on');$('#vGuest').classList.remove('on');drawAdmin()};
+document.querySelectorAll('.set input').forEach(i=>i.oninput=()=>{drawAdmin();if(st.sel)drawSide()});
+render();
+</script>
+</body>
+</html>
