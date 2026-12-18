@@ -81,7 +81,7 @@ with sync_playwright() as p:
     ck("кошик і зміни зберігаються після оновлення", pg.inner_text("#cartCnt") == "1" and "199" in pg.locator(".p:has-text('Мед гречаний') .price").inner_text())
     pg.click("#cartBtn"); pg.keyboard.press("Escape")
     ck("Esc закриває кошик", pg.locator("#drawer.on").count() == 0)
-    pg.evaluate("localStorage.setItem('zatyshok_demo_v1','{bad json')"); pg.reload()
+    pg.evaluate("localStorage.setItem('homeshop_demo_v1','{bad json')"); pg.reload()
     ck("зіпсовані дані не ламають сторінку", pg.locator(".p").count() == 24)
     # xss
     pg.click(".tabs button:has-text('Таблиця власника')")
