@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Затишок Маркет — демо односторінкового магазину</title>
+<meta name="description" content="Демо: односторінковий інтернет-магазин продуктів з кошиком, Новою поштою і керуванням товарами через таблицю.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🧺%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#faf6f0;--card:#fff;--ink:#2b2420;--mut:#7d726a;--line:#ece4da;--acc:#c0632b;--acc2:#8a3f14;--ok:#2f8f5b;--warn:#b5462e;--sheet:#1e7b45}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:20;background:#fffaf4;border-bottom:1px solid var(--line)}
+.hwrap{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--acc2)}
+.logo span{font-size:26px}
+.logo small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.tabs{margin-left:auto;display:flex;background:#f1e8dd;border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;padding:7px 14px;border-radius:8px;cursor:pointer;color:#6b5a4c}
+.tabs button.on{background:#fff;color:var(--acc2);font-weight:600;box-shadow:0 1px 3px #0001}
+.cartbtn{position:relative;border:0;background:var(--acc);color:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;white-space:nowrap}
+.cartbtn b{position:absolute;top:-7px;right:-7px;background:#2b2420;color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;line-height:20px;text-align:center;padding:0 5px}
+main{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
+.view{display:none}.view.on{display:block}
+.hero{background:linear-gradient(120deg,#f6e3cf,#fbefe2);border-radius:16px;padding:22px 24px;margin-bottom:16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero h2{margin:0 0 4px;font-size:24px}.hero p{margin:0;color:#6b5a4c}
+.perks{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.perk{background:#fff;border-radius:10px;padding:8px 12px;font-size:13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cats button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer}
+.cats button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.p .img{height:118px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:62px}
+.p h3{font-size:15px;margin:2px 0 0;font-weight:600}
+.p .d{font-size:13px;color:var(--mut);flex:1}
+.p .bot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:700;font-size:17px}.price small{font-weight:400;color:var(--mut);font-size:12px}
+.add{border:0;background:var(--acc);color:#fff;border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:600}
+.add:disabled{background:#d9d0c6;cursor:not-allowed}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.na{font-size:12px;color:var(--warn);font-weight:600}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+/* drawer */
+.shade{position:fixed;inset:0;background:#0006;z-index:40;display:none}
+.shade.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:41;transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0}.x{border:0;background:#f3ece4;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:18px}
+.db{flex:1;overflow:auto;padding:12px 16px}
+.ci{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.ci .e{font-size:30px;width:40px;text-align:center}.ci .n{flex:1;font-size:14px}.ci .n small{color:var(--mut)}
+.sum{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin:12px 0 4px}
+.hint{font-size:13px;color:var(--mut)}
+form .f{margin:10px 0}
+form label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+form input,form select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff}
+form .bad input,form .bad select{border-color:var(--warn);background:#fff6f4}
+form .err{color:var(--warn);font-size:12px;display:none}form .bad .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay{display:flex;flex-direction:column;gap:6px}
+.pay label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:0}
+.pay input{width:auto}
+.go{width:100%;border:0;background:var(--acc);color:#fff;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;margin-top:8px}
+.go:disabled{background:#d9d0c6}
+.done{text-align:center;padding:20px 6px}.done .big{font-size:54px}
+/* owner */
+.note{background:#eef6f0;border:1px solid #cfe5d6;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.sheet{background:#fff;border:1px solid #d6dcd8;border-radius:10px;overflow:auto;margin-bottom:18px}
+.sheet .st{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f1f6f3;border-bottom:1px solid #d6dcd8;font-weight:600;color:var(--sheet)}
+.sheet table{border-collapse:collapse;width:100%;font-size:14px}
+.sheet th{background:#f8faf9;color:#5f6b66;font-weight:600;text-align:left;padding:6px 8px;border:1px solid #e3e8e5;white-space:nowrap}
+.sheet td{border:1px solid #e3e8e5;padding:0}
+.sheet td>span{display:block;padding:6px 8px;white-space:nowrap}
+.sheet td input,.sheet td select{border:0;width:100%;padding:6px 8px;background:transparent;min-width:70px}
+.sheet td input:focus,.sheet td select:focus{outline:2px solid #1a73e8;background:#fff}
+.sheet tr.off td{background:#fbf1ef}
+.sheet td select[data-o=status]{min-width:130px}.sheet td input[data-o=ttn]{min-width:150px}.sheet td input[data-f=price]{min-width:90px}
+.st .cnt{margin-left:auto;font-weight:400;color:var(--mut);font-size:13px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:150px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+.reset{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b2420;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-size:13px}
+@media(max-width:760px){
+ .hwrap{flex-wrap:wrap;padding:8px 12px;gap:8px}
+ .logo{font-size:17px}
+ .tabs{order:3;width:100%;margin:0}.tabs button{flex:1}
+ main{padding:12px 12px 50px}
+ .hero{padding:16px}.hero h2{font-size:20px}.perks{margin-left:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .p{padding:9px}.p .img{height:86px;font-size:46px}
+ .p .bot{flex-direction:column;align-items:stretch}.add{width:100%}.qty{justify-content:space-between}
+ .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+ <div class="logo"><span>🧺</span><div>Затишок Маркет<small>Демо · домашні продукти з доставкою</small></div></div>
+ <div class="tabs"><button class="on" data-v="shop">Магазин</button><button data-v="owner">Таблиця власника</button></div>
+ <button class="cartbtn" id="cartBtn">🛒 Кошик <b id="cartCnt">0</b></button>
+</div></header>
+
+<main>
+<section class="view on" id="v-shop">
+ <div class="hero">
+  <div><h2>Домашні продукти з доставкою Новою поштою</h2><p>Оберіть товари, оформіть замовлення за хвилину, оплата при отриманні.</p></div>
+  <div class="perks"><div class="perk">📦 Відправка щодня</div><div class="perk">💵 Оплата при отриманні</div><div class="perk">🚚 Безкоштовно від <span id="freeFrom">1500</span> грн</div></div>
+ </div>
+ <div class="filters"><input class="search" id="q" placeholder="Пошук: мед, сир, крупа…" aria-label="Пошук товарів"><div class="cats" id="cats"></div></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="view" id="v-owner">
+ <div class="note">Так власниця бачить магазин. У робочій версії це справжня Google-таблиця: змінили ціну чи «Наявність» тут, і сайт одразу показує нове. Спробуйте змінити ціну або поставити «немає», а потім перейдіть на вкладку «Магазин».</div>
+ <div class="kpis" id="kpis"></div>
+ <div class="sheet"><div class="st">📗 Аркуш «Товари» <span class="cnt" id="pCnt"></span></div><table id="pTab"></table></div>
+ <div class="sheet"><div class="st">📗 Аркуш «Замовлення» <span class="cnt" id="oCnt"></span></div><table id="oTab"></table></div>
+ <button class="reset" id="reset">↺ Повернути демо-дані</button>
+</section>
+</main>
+<footer>Демонстраційний приклад. Товари, ціни й замовлення вигадані, оплата не проводиться. Список відділень у робочій версії береться з Нової пошти автоматично.</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Кошик">
+ <div class="dh"><h3 id="dTitle">Кошик</h3><button class="x" id="dClose" aria-label="Закрити">×</button></div>
+ <div class="db" id="dBody"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Math.round(n).toLocaleString('uk-UA').replace(/ /g,' ')+' грн';
+const KEY='zatyshok_demo_v1', FREE=1500, SHIP=80;
+const CATS=['Усі','Молочне','Бакалія','Мед і варення','Овочі й фрукти','Випічка','Напої'];
+const BG={'Молочне':'#eef4fb','Бакалія':'#f6efe3','Мед і варення':'#fdf1d8','Овочі й фрукти':'#eaf5e6','Випічка':'#f8ebe0','Напої':'#efeaf7'};
+const SEED=[
+ ['Молоко домашнє','Молочне','🥛','1 л, жирність 3,2%',48,1],['Сир кисломолочний','Молочне','🧀','500 г, 9%',115,1],['Сметана сільська','Молочне','🥣','400 г, 20%',72,1],['Масло вершкове','Молочне','🧈','200 г, 82%',96,1],['Яйця курячі','Молочне','🥚','10 шт., категорія С0',68,1],
+ ['Гречка ядриця','Бакалія','🍚','1 кг',62,1],['Борошно пшеничне','Бакалія','🌾','2 кг, вищий ґатунок',58,1],['Олія соняшникова','Бакалія','🌻','1 л, нерафінована',79,1],['Макарони домашні','Бакалія','🍝','500 г, яєчні',45,0],['Квасоля біла','Бакалія','🫘','1 кг',88,1],
+ ['Мед гречаний','Мед і варення','🍯','0,5 л',185,1],['Мед липовий','Мед і варення','🍯','0,5 л',175,1],['Варення вишневе','Мед і варення','🍒','0,5 л, без кісточок',120,1],['Джем абрикосовий','Мед і варення','🍑','0,35 л',95,1],
+ ['Яблука Голден','Овочі й фрукти','🍏','1 кг',39,1],['Картопля молода','Овочі й фрукти','🥔','2 кг',54,1],['Морква','Овочі й фрукти','🥕','1 кг',28,1],['Цибуля ріпчаста','Овочі й фрукти','🧅','1 кг',24,1],
+ ['Хліб житній','Випічка','🍞','700 г, на заквасці',52,1],['Пиріжки з вишнею','Випічка','🥐','4 шт.',80,1],['Печиво вівсяне','Випічка','🍪','300 г',66,1],
+ ['Узвар','Напої','🫖','1 л, сушені фрукти',55,1],['Сік яблучний','Напої','🧃','3 л, прямого віджиму',140,1],['Чай травʼяний','Напої','🍵','100 г, чебрець і мʼята',74,1]
+].map((r,i)=>({id:i+1,name:r[0],cat:r[1],emo:r[2],desc:r[3],price:r[4],stock:r[5]?'є':'немає'}));
+const CITIES={
+ 'Київ':['Відділення №1: вул. Пирогівський шлях, 135','Відділення №5: вул. Федорова, 32','Відділення №12: вул. Хрещатик, 22','Поштомат №3201: ТЦ «Арена»'],
+ 'Львів':['Відділення №1: вул. Городоцька, 359','Відділення №7: вул. Хуторівка, 4','Відділення №15: просп. Червоної Калини, 62'],
+ 'Одеса':['Відділення №2: вул. Базова, 16','Відділення №9: вул. Дерибасівська, 12'],
+ 'Дніпро':['Відділення №1: вул. Маршала Малиновського, 114','Відділення №10: просп. Яворницького, 50'],
+ 'Вінниця':['Відділення №1: вул. Батозька, 2','Відділення №4: вул. Келецька, 78'],
+ 'Полтава':['Відділення №1: вул. Зіньківська, 6','Відділення №6: вул. Соборності, 45']
+};
+const SEED_ORDERS=[
+ {n:1001,date:'17.12 18:40',name:'Олена Коваль',phone:'+380671112233',city:'Львів',np:'Відділення №7: вул. Хуторівка, 4',items:'Мед гречаний ×2, Хліб житній ×1',sum:422,pay:'При отриманні',status:'відправлено',ttn:'20450000123456'},
+ {n:1002,date:'18.12 08:15',name:'Ігор Савчук',phone:'+380931234567',city:'Київ',np:'Відділення №5: вул. Федорова, 32',items:'Сир кисломолочний ×2, Сметана сільська ×1, Молоко домашнє ×2',sum:478,pay:'При отриманні',status:'нове',ttn:''}
+];
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||!Array.isArray(S.products)){S={products:SEED.map(p=>({...p})),orders:SEED_ORDERS.map(o=>({...o})),cart:{},next:1003}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+const st={cat:'Усі',q:'',step:'cart'};
+const prod=id=>S.products.find(p=>p.id===id);
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+function cartLines(){return Object.entries(S.cart).map(([id,q])=>({p:prod(+id),q})).filter(l=>l.p&&l.q>0)}
+function cartSum(){return cartLines().reduce((s,l)=>s+l.p.price*l.q,0)}
+function cartCount(){return cartLines().reduce((s,l)=>s+l.q,0)}
+function cleanCart(){for(const id of Object.keys(S.cart)){const p=prod(+id);if(!p||p.stock!=='є'||!(S.cart[id]>0))delete S.cart[id]}}
+
+/* ---------- shop ---------- */
+function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="${c===st.cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function renderGrid(){
+ const q=st.q.trim().toLowerCase();
+ const list=S.products.filter(p=>(st.cat==='Усі'||p.cat===st.cat)&&(!q||(p.name+' '+p.desc+' '+p.cat).toLowerCase().includes(q)))
+  .sort((a,b)=>(a.stock==='є'?0:1)-(b.stock==='є'?0:1));
+ $('grid').innerHTML=list.length?list.map(p=>{
+  const inC=S.cart[p.id]||0, ok=p.stock==='є';
+  const ctl=!ok?`<button class="add" disabled>Немає</button>`:inC?`<div class="qty"><button data-m="${p.id}" aria-label="Менше">−</button><b>${inC}</b><button data-p="${p.id}" aria-label="Більше">+</button></div>`:`<button class="add" data-p="${p.id}">У кошик</button>`;
+  return `<div class="p" data-id="${p.id}"><div class="img" style="background:${BG[p.cat]||'#f3eee8'}">${esc(p.emo)}</div><h3>${esc(p.name)}</h3><div class="d">${esc(p.desc)}${ok?'':'<br><span class="na">Немає в наявності</span>'}</div><div class="bot"><div class="price">${money(p.price)}</div>${ctl}</div></div>`}).join('')
+  :`<div class="empty">Нічого не знайдено. Спробуйте інше слово або категорію «Усі».</div>`;
+ $('cartCnt').textContent=cartCount();
+}
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;renderCats();renderGrid()};
+$('q').oninput=e=>{st.q=e.target.value;renderGrid()};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.p){const id=+b.dataset.p;S.cart[id]=(S.cart[id]||0)+1;if(S.cart[id]===1)toast('Додано: '+prod(id).name)}
+ else if(b.dataset.m){const id=+b.dataset.m;S.cart[id]=(S.cart[id]||0)-1;if(S.cart[id]<=0)delete S.cart[id]}
+ save();renderGrid();if($('drawer').classList.contains('on'))renderDrawer()};
+
+/* ---------- cart & checkout ---------- */
+function openCart(){cleanCart();save();st.step='cart';renderDrawer();$('drawer').classList.add('on');$('shade').classList.add('on')}
+function closeCart(){$('drawer').classList.remove('on');$('shade').classList.remove('on');if(st.step==='done')st.step='cart'}
+$('cartBtn').onclick=openCart;$('dClose').onclick=closeCart;$('shade').onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('on'))closeCart()});
+function totals(){const s=cartSum();const ship=s>=FREE||s===0?0:SHIP;return{s,ship,all:s+ship}}
+function renderDrawer(){
+ const b=$('dBody'), L=cartLines(), t=totals();
+ if(st.step==='done'){$('dTitle').textContent='Замовлення прийнято';b.innerHTML=`<div class="done"><div class="big">✅</div><h3>Дякуємо! Замовлення №${st.lastN} прийнято</h3><p class="hint">Ми зателефонуємо для підтвердження і надішлемо ТТН після відправки.</p><p class="hint">У демо замовлення вже з'явилось на вкладці «Таблиця власника».</p><button class="go" id="toOwner">Подивитись, як його бачить власниця</button></div>`;
+  $('toOwner').onclick=()=>{closeCart();show('owner')};return}
+ if(!L.length){$('dTitle').textContent='Кошик';b.innerHTML='<div class="empty">Кошик порожній.<br>Додайте товари з каталогу.</div>';return}
+ if(st.step==='cart'){
+  $('dTitle').textContent='Кошик';
+  b.innerHTML=L.map(l=>`<div class="ci"><div class="e">${esc(l.p.emo)}</div><div class="n">${esc(l.p.name)}<br><small>${money(l.p.price)} × ${l.q}</small></div><div class="qty"><button data-m="${l.p.id}" aria-label="Менше">−</button><b>${l.q}</b><button data-p="${l.p.id}" aria-label="Більше">+</button></div></div>`).join('')+
+  `<div class="sum"><span>Товари</span><span>${money(t.s)}</span></div><div class="hint">Доставка: ${t.ship?money(t.ship)+` (безкоштовно від ${money(FREE)}, ще ${money(FREE-t.s)})`:'безкоштовно'}</div><div class="sum"><span>Разом</span><span id="total">${money(t.all)}</span></div><button class="go" id="toForm">Оформити замовлення</button>`;
+  b.querySelectorAll('[data-p],[data-m]').forEach(x=>x.onclick=()=>{const id=+(x.dataset.p||x.dataset.m);S.cart[id]=(S.cart[id]||0)+(x.dataset.p?1:-1);if(S.cart[id]<=0)delete S.cart[id];save();renderGrid();renderDrawer()});
+  $('toForm').onclick=()=>{st.step='form';renderDrawer()};return}
+ // form
+ $('dTitle').textContent='Оформлення';
+ const f=st.form||(st.form={name:'',sur:'',phone:'',city:'',np:'',pay:'cod'});
+ b.innerHTML=`<form id="of" novalidate>
+  <div class="two"><div class="f" data-k="name"><label for="fn">Ім'я</label><input id="fn" value="${esc(f.name)}" autocomplete="given-name"><div class="err">Вкажіть ім'я</div></div>
+  <div class="f" data-k="sur"><label for="fs">Прізвище</label><input id="fs" value="${esc(f.sur)}" autocomplete="family-name"><div class="err">Вкажіть прізвище</div></div></div>
+  <div class="f" data-k="phone"><label for="fp">Телефон для ТТН</label><input id="fp" inputmode="tel" placeholder="+380 __ ___ __ __" value="${esc(f.phone)}" autocomplete="tel"><div class="err">Формат: +380XXXXXXXXX</div></div>
+  <div class="f" data-k="city"><label for="fc">Місто</label><select id="fc"><option value="">Оберіть місто</option>${Object.keys(CITIES).map(c=>`<option ${c===f.city?'selected':''}>${esc(c)}</option>`).join('')}</select><div class="err">Оберіть місто</div></div>
+  <div class="f" data-k="np"><label for="fw">Відділення Нової пошти</label><select id="fw" ${f.city?'':'disabled'}><option value="">${f.city?'Оберіть відділення':'Спершу оберіть місто'}</option>${(CITIES[f.city]||[]).map(w=>`<option ${w===f.np?'selected':''}>${esc(w)}</option>`).join('')}</select><div class="err">Оберіть відділення</div></div>
+  <div class="f"><label>Оплата</label><div class="pay"><label><input type="radio" name="pay" value="cod" ${f.pay==='cod'?'checked':''}> При отриманні (накладений платіж)</label><label><input type="radio" name="pay" value="card" ${f.pay==='card'?'checked':''}> Переказ на картку після дзвінка</label></div></div>
+  <div class="sum"><span>До сплати</span><span>${money(t.all)}</span></div>
+  <button class="go" type="submit" id="send">Підтвердити замовлення</button>
+  <button class="go" type="button" id="back" style="background:#efe6dc;color:#6b5a4c">← Назад до кошика</button></form>`;
+ const sync=()=>{f.name=$('fn').value;f.sur=$('fs').value;f.phone=$('fp').value;f.pay=(b.querySelector('input[name=pay]:checked')||{}).value||'cod'};
+ ['fn','fs','fp'].forEach(i=>$(i).oninput=()=>{sync();$(i).closest('.f').classList.remove('bad')});
+ b.querySelectorAll('input[name=pay]').forEach(r=>r.onchange=sync);
+ $('fc').onchange=()=>{sync();f.city=$('fc').value;f.np='';renderDrawer();$('fw').focus()};
+ $('fw').onchange=()=>{f.np=$('fw').value;$('fw').closest('.f').classList.remove('bad')};
+ $('back').onclick=()=>{sync();st.step='cart';renderDrawer()};
+ $('of').onsubmit=e=>{e.preventDefault();sync();
+  const ph=f.phone.replace(/[^\d+]/g,'');const okPh=/^(\+?380)\d{9}$/.test(ph)||/^0\d{9}$/.test(ph);
+  const bad={name:f.name.trim().length<2,sur:f.sur.trim().length<2,phone:!okPh,city:!f.city,np:!f.np};
+  b.querySelectorAll('.f[data-k]').forEach(x=>x.classList.toggle('bad',!!bad[x.dataset.k]));
+  if(Object.values(bad).some(Boolean)){const first=b.querySelector('.f.bad input,.f.bad select');first&&first.focus();return}
+  cleanCart();const L2=cartLines();if(!L2.length){st.step='cart';renderDrawer();toast('Товари в кошику закінчились');return}
+  const t2=totals();$('send').disabled=true;
+  const d=new Date(),pad=x=>String(x).padStart(2,'0');
+  const n=S.next++;
+  S.orders.push({n,date:`${pad(d.getDate())}.${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`,name:(f.name.trim()+' '+f.sur.trim()),phone:ph.startsWith('0')?'+38'+ph:ph.startsWith('380')?'+'+ph:ph,city:f.city,np:f.np,items:L2.map(l=>`${l.p.name} ×${l.q}`).join(', '),sum:t2.all,pay:f.pay==='cod'?'При отриманні':'Переказ на картку',status:'нове',ttn:''});
+  S.cart={};st.form=null;st.lastN=n;st.step='done';save();renderGrid();renderDrawer();renderOwner()};
+}
+
+/* ---------- owner sheet ---------- */
+function renderOwner(){
+ const pr=S.products;
+ $('pTab').innerHTML=`<tr><th>#</th><th>Назва</th><th>Категорія</th><th>Опис</th><th>Ціна, грн</th><th>Наявність</th></tr>`+pr.map(p=>`<tr class="${p.stock==='є'?'':'off'}" data-id="${p.id}"><td><span>${p.id}</span></td><td><input data-f="name" value="${esc(p.name)}" aria-label="Назва"></td><td><span>${esc(p.cat)}</span></td><td><input data-f="desc" value="${esc(p.desc)}" aria-label="Опис"></td><td><input data-f="price" type="number" min="1" step="1" value="${p.price}" aria-label="Ціна"></td><td><select data-f="stock" aria-label="Наявність"><option ${p.stock==='є'?'selected':''}>є</option><option ${p.stock!=='є'?'selected':''}>немає</option></select></td></tr>`).join('');
+ $('pCnt').textContent=`${pr.length} товарів, у наявності ${pr.filter(p=>p.stock==='є').length}`;
+ const os=[...S.orders].reverse();
+ $('oTab').innerHTML=`<tr><th>№</th><th>Дата</th><th>Покупець</th><th>Телефон</th><th>Місто</th><th>Відділення НП</th><th>Товари</th><th>Сума</th><th>Оплата</th><th>Статус</th><th>ТТН</th></tr>`+os.map(o=>`<tr data-n="${o.n}"><td><span>${o.n}</span></td><td><span>${esc(o.date)}</span></td><td><span>${esc(o.name)}</span></td><td><span>${esc(o.phone)}</span></td><td><span>${esc(o.city)}</span></td><td><span>${esc(o.np)}</span></td><td><span>${esc(o.items)}</span></td><td><span>${money(o.sum)}</span></td><td><span>${esc(o.pay)}</span></td><td><select data-o="status" aria-label="Статус">${['нове','підтверджено','відправлено','отримано','скасовано'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td><td><input data-o="ttn" inputmode="numeric" placeholder="20450…" value="${esc(o.ttn)}" aria-label="ТТН"></td></tr>`).join('');
+ renderStats();
+}
+function renderStats(){
+ const pr=S.products;
+ $('pCnt').textContent=`${pr.length} товарів, у наявності ${pr.filter(p=>p.stock==='є').length}`;
+ $('oCnt').textContent=`${S.orders.length} замовлень`;
+ const nw=S.orders.filter(o=>o.status==='нове').length, sum=S.orders.filter(o=>o.status!=='скасовано').reduce((s,o)=>s+o.sum,0);
+ $('kpis').innerHTML=`<div class="kpi"><b id="kNew">${nw}</b><span>нових замовлень</span></div><div class="kpi"><b>${money(sum)}</b><span>сума замовлень</span></div><div class="kpi"><b>${pr.filter(p=>p.stock!=='є').length}</b><span>товарів немає в наявності</span></div>`;
+}
+$('pTab').addEventListener('change',e=>{const el=e.target,tr=el.closest('tr[data-id]');if(!tr)return;const p=prod(+tr.dataset.id),f=el.dataset.f;
+ if(f==='price'){const v=Math.round(+el.value);if(!(v>0)){el.value=p.price;toast('Ціна має бути більшою за 0');return}p.price=v}
+ else if(f==='name'||f==='desc'){const v=el.value.trim();if(f==='name'&&v.length<2){el.value=p.name;return}p[f]=v}
+ else if(f==='stock'){p.stock=el.value;tr.classList.toggle('off',p.stock!=='є')}
+ cleanCart();save();renderGrid();renderStats();toast('Збережено. Сайт уже показує зміни')});
+$('oTab').addEventListener('change',e=>{const el=e.target,tr=el.closest('tr[data-n]');if(!tr)return;const o=S.orders.find(x=>x.n===+tr.dataset.n);
+ if(el.dataset.o==='ttn'){const v=el.value.replace(/\D/g,'');if(v&&v.length!==14){toast('ТТН Нової пошти має 14 цифр');el.value=o.ttn;return}o.ttn=v;if(v&&(o.status==='нове'||o.status==='підтверджено')){o.status='відправлено';tr.querySelector('[data-o=status]').value='відправлено'}}
+ else o.status=el.value;save();renderStats()});
+$('reset').onclick=()=>{localStorage.removeItem(KEY);load();st.form=null;renderCats();renderGrid();renderOwner();toast('Демо-дані відновлено')};
+
+function show(v){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(v==='owner')renderOwner();else renderGrid();window.scrollTo(0,0)}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');b&&show(b.dataset.v)};
+$('freeFrom').textContent=FREE;
+cleanCart();renderCats();renderGrid();renderOwner();
+})();
+</script>
+</body>
+</html>
