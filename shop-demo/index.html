@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Затишок Маркет — демо односторінкового магазину</title>
+<title>Домашня крамниця — демо односторінкового магазину</title>
 <meta name="description" content="Демо: односторінковий інтернет-магазин продуктів з кошиком, Новою поштою і керуванням товарами через таблицю.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🧺%3C/text%3E%3C/svg%3E">
 <style>
@@ -104,7 +104,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
 </head>
 <body>
 <header><div class="hwrap">
- <div class="logo"><span>🧺</span><div>Затишок Маркет<small>Демо · домашні продукти з доставкою</small></div></div>
+ <div class="logo"><span>🧺</span><div>Домашня крамниця<small>Демо · домашні продукти з доставкою</small></div></div>
  <div class="tabs"><button class="on" data-v="shop">Магазин</button><button data-v="owner">Таблиця власника</button></div>
  <button class="cartbtn" id="cartBtn">🛒 Кошик <b id="cartCnt">0</b></button>
 </div></header>
@@ -141,7 +141,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Math.round(n).toLocaleString('uk-UA').replace(/ /g,' ')+' грн';
-const KEY='zatyshok_demo_v1', FREE=1500, SHIP=80;
+const KEY='homeshop_demo_v1', FREE=1500, SHIP=80;
 const CATS=['Усі','Молочне','Бакалія','Мед і варення','Овочі й фрукти','Випічка','Напої'];
 const BG={'Молочне':'#eef4fb','Бакалія':'#f6efe3','Мед і варення':'#fdf1d8','Овочі й фрукти':'#eaf5e6','Випічка':'#f8ebe0','Напої':'#efeaf7'};
 const SEED=[
