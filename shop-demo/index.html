@@ -167,7 +167,10 @@ const SEED_ORDERS=[
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
  if(!S||!Array.isArray(S.products)){S={products:SEED.map(p=>({...p})),orders:SEED_ORDERS.map(o=>({...o})),cart:{},next:1003}}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(o&&Array.isArray(o.orders)){const mine=new Set(S.orders.map(x=>x.n));for(const x of o.orders)if(!mine.has(x.n))S.orders.push(x);S.orders.sort((a,b)=>a.n-b.n);S.next=Math.max(S.next,o.next||0,...S.orders.map(x=>x.n+1))}
+ localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+window.addEventListener('storage',e=>{if(e.key!==KEY)return;load();renderGrid();if($('drawer').classList.contains('on')&&st.step!=='form')renderDrawer();if($('v-owner').classList.contains('on'))renderOwner()});
 load();
 const st={cat:'Усі',q:'',step:'cart'};
 const prod=id=>S.products.find(p=>p.id===id);
@@ -178,10 +181,11 @@ function cartCount(){return cartLines().reduce((s,l)=>s+l.q,0)}
 function cleanCart(){for(const id of Object.keys(S.cart)){const p=prod(+id);if(!p||p.stock!=='є'||!(S.cart[id]>0))delete S.cart[id]}}
 
 /* ---------- shop ---------- */
+const norm=t=>t.toLowerCase().replace(/[ʼ’‘`´']/g,"'");
 function renderCats(){$('cats').innerHTML=CATS.map(c=>`<button class="${c===st.cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
 function renderGrid(){
- const q=st.q.trim().toLowerCase();
- const list=S.products.filter(p=>(st.cat==='Усі'||p.cat===st.cat)&&(!q||(p.name+' '+p.desc+' '+p.cat).toLowerCase().includes(q)))
+ const q=norm(st.q.trim());
+ const list=S.products.filter(p=>(st.cat==='Усі'||p.cat===st.cat)&&(!q||norm(p.name+' '+p.desc+' '+p.cat).includes(q)))
   .sort((a,b)=>(a.stock==='є'?0:1)-(b.stock==='є'?0:1));
  $('grid').innerHTML=list.length?list.map(p=>{
   const inC=S.cart[p.id]||0, ok=p.stock==='є';
@@ -198,10 +202,12 @@ $('grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retur
  save();renderGrid();if($('drawer').classList.contains('on'))renderDrawer()};
 
 /* ---------- cart & checkout ---------- */
-function openCart(){cleanCart();save();st.step='cart';renderDrawer();$('drawer').classList.add('on');$('shade').classList.add('on')}
-function closeCart(){$('drawer').classList.remove('on');$('shade').classList.remove('on');if(st.step==='done')st.step='cart'}
+function openCart(){cleanCart();save();st.step='cart';renderDrawer();$('drawer').classList.add('on');$('shade').classList.add('on');$('dClose').focus()}
+function closeCart(){const was=$('drawer').classList.contains('on');$('drawer').classList.remove('on');$('shade').classList.remove('on');if(st.step==='done')st.step='cart';if(was&&$('drawer').contains(document.activeElement))$('cartBtn').focus()}
 $('cartBtn').onclick=openCart;$('dClose').onclick=closeCart;$('shade').onclick=closeCart;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('on'))closeCart()});
+document.addEventListener('keydown',e=>{const d=$('drawer');if(!d.classList.contains('on'))return;if(e.key==='Escape'){closeCart();return}
+ if(e.key==='Tab'){const f=[...d.querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(!d.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 function totals(){const s=cartSum();const ship=s>=FREE||s===0?0:SHIP;return{s,ship,all:s+ship}}
 function renderDrawer(){
  const b=$('dBody'), L=cartLines(), t=totals();
@@ -234,8 +240,16 @@ function renderDrawer(){
  $('fw').onchange=()=>{f.np=$('fw').value;$('fw').closest('.f').classList.remove('bad')};
  $('back').onclick=()=>{sync();st.step='cart';renderDrawer()};
  $('of').onsubmit=e=>{e.preventDefault();sync();
-  const ph=f.phone.replace(/[^\d+]/g,'');const okPh=/^(\+?380)\d{9}$/.test(ph)||/^0\d{9}$/.test(ph);
-  const bad={name:f.name.trim().length<2,sur:f.sur.trim().length<2,phone:!okPh,city:!f.city,np:!f.np};
+  const ph=f.phone.replace(/[^\d+]/g,'');const m9=(ph.match(/^(?:\+?380|0)(\d{9})$/)||[])[1];const okPh=!!m9&&['39','50','63','66','67','68','73','91','92','93','94','95','96','97','98','99'].includes(m9.slice(0,2));
+  const LAT={a:'а',b:'в',c:'с',e:'е',h:'н',i:'і',k:'к',m:'м',o:'о',p:'р',t:'т',x:'х',y:'у'};
+  const rude=v=>{const w=v.toLowerCase().replace(/[a-z]/g,c=>LAT[c]||c).replace(/ё/g,'е').split(/[\s-]+/).map(x=>x.replace(/['ʼ’]/g,''));const all=w.join('');
+   return /х[уy][йяюєеї]|п[иі]зд|мудак|мудил|гандон|гондон|залуп|шлюх|курв|п[іи]д[оа]р|педик|уйоб|уеб|уїб/.test(all)||w.some(x=>/^(е|є|ї|йо)б[аулнит]|^бля([дтхь]|$)|^сук[аи]$|^сучк/.test(x))};
+  const nameErr=v=>{v=v.trim();if(!v)return 'empty';if(!(/^[A-Za-zА-ЩЬЮЯҐЄІЇа-щьюяґєії'ʼ’ -]+$/.test(v)&&(v.match(/[A-Za-zА-ЩЬЮЯҐЄІЇа-щьюяґєії]/g)||[]).length>=2))return 'bad';return rude(v)?'rude':''};
+  const ne=nameErr(f.name),se=nameErr(f.sur);
+  b.querySelector('[data-k=name] .err').textContent=ne==='rude'?"Таке ім'я не приймається":ne==='bad'?"Лише літери, щонайменше 2":"Вкажіть ім'я";
+  b.querySelector('[data-k=sur] .err').textContent=se==='rude'?'Таке прізвище не приймається':se==='bad'?'Лише літери, щонайменше 2':'Вкажіть прізвище';
+  b.querySelector('[data-k=phone] .err').textContent=ph.replace('+','')?'Перевірте номер, формат: 067 123 45 67':'Вкажіть телефон';
+  const bad={name:!!ne,sur:!!se,phone:!okPh,city:!f.city,np:!f.np};
   b.querySelectorAll('.f[data-k]').forEach(x=>x.classList.toggle('bad',!!bad[x.dataset.k]));
   if(Object.values(bad).some(Boolean)){const first=b.querySelector('.f.bad input,.f.bad select');first&&first.focus();return}
   cleanCart();const L2=cartLines();if(!L2.length){st.step='cart';renderDrawer();toast('Товари в кошику закінчились');return}
@@ -263,7 +277,7 @@ function renderStats(){
  $('kpis').innerHTML=`<div class="kpi"><b id="kNew">${nw}</b><span>нових замовлень</span></div><div class="kpi"><b>${money(sum)}</b><span>сума замовлень</span></div><div class="kpi"><b>${pr.filter(p=>p.stock!=='є').length}</b><span>товарів немає в наявності</span></div>`;
 }
 $('pTab').addEventListener('change',e=>{const el=e.target,tr=el.closest('tr[data-id]');if(!tr)return;const p=prod(+tr.dataset.id),f=el.dataset.f;
- if(f==='price'){const v=Math.round(+el.value);if(!(v>0)){el.value=p.price;toast('Ціна має бути більшою за 0');return}p.price=v}
+ if(f==='price'){const raw=+String(el.value).replace(',','.'),v=Math.round(raw);if(!(v>0)){el.value=p.price;toast('Ціна має бути більшою за 0');return}p.price=v;el.value=v;if(v!==raw){cleanCart();save();renderGrid();renderStats();toast('Ціни в цілих гривнях: збережено '+v+' грн');return}}
  else if(f==='name'||f==='desc'){const v=el.value.trim();if(f==='name'&&v.length<2){el.value=p.name;return}p[f]=v}
  else if(f==='stock'){p.stock=el.value;tr.classList.toggle('off',p.stock!=='є')}
  cleanCart();save();renderGrid();renderStats();toast('Збережено. Сайт уже показує зміни')});
