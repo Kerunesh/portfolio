@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Запись на мероприятия молодёжного проекта · демо</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b3d3a%22/%3E%3Cpath d=%22M9 17l5 5 10-12%22 stroke=%22%23ffc93c%22 stroke-width=%224%22 fill=%22none%22/%3E%3C/svg%3E">
+<style>
+:root{--pine:#0b3d3a;--pine2:#14564f;--mint:#e4f3ee;--sun:#ffc93c;--coral:#e2502f;--ink:#12302d;--mut:#557370;--line:#d5e4df;--ok:#17774f;--okbg:#dcf3e6;--wait:#8a5a00;--waitbg:#fff0c9;--off:#6d7f7c;--offbg:#edf1f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--pine);color:#fff}
+.bar{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--sun);display:grid;place-items:center}
+.demo{font-size:12px;border:1px solid #ffffff55;border-radius:20px;padding:2px 10px}
+.sw{display:flex;background:#062a28;border-radius:11px;padding:3px}
+.sw button{border:0;background:none;color:#cfe6e0;padding:9px 16px;border-radius:9px;min-height:42px}
+.sw button[aria-pressed=true]{background:#fff;color:var(--pine);font-weight:700}
+.role{margin-left:auto}
+.guide{background:var(--pine2);color:#fff}
+.guide .wrap{display:flex;gap:8px 22px;padding-top:11px;padding-bottom:11px;flex-wrap:wrap;font-size:14px;align-items:center}
+.guide b{color:var(--sun)}
+.guide span{display:flex;gap:8px;align-items:center;opacity:.92}
+.guide em{font-style:normal;width:21px;height:21px;flex:none;border-radius:50%;border:1.5px solid #ffffff88;display:grid;place-items:center;font-size:12px}
+.guide .done em{background:var(--sun);border-color:var(--sun);color:var(--pine);font-weight:800}
+main{padding:30px 0 60px;min-height:60vh}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.12;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:21px;margin:38px 0 14px;letter-spacing:-.01em}
+.lead{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 15px;min-height:42px}
+.chips button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.ev{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;gap:14px;padding:18px 18px 0}
+.date{flex:none;width:64px;border-radius:13px;overflow:hidden;text-align:center;background:var(--mint)}
+.date small{display:block;background:var(--c);color:#fff;font-size:12px;font-weight:700;padding:3px 0;text-transform:uppercase}
+.date b{display:block;font-size:27px;line-height:1.35}
+.ev h3{margin:0 0 3px;font-size:18px;line-height:1.25}
+.meta{color:var(--mut);font-size:14px;margin:0}
+.ev p.d{padding:12px 18px 0;margin:0;font-size:15px;flex:1}
+.foot{display:flex;align-items:center;gap:12px;padding:16px 18px 18px}
+.seats{font-size:14px;color:var(--mut);flex:1}
+.seats i{display:block;height:6px;border-radius:4px;background:var(--mint);margin-top:5px;overflow:hidden}
+.seats i u{display:block;height:100%;background:var(--pine2)}
+.btn{border:0;background:var(--sun);color:var(--pine);font-weight:700;border-radius:11px;padding:10px 18px;min-height:44px}
+.btn:hover{background:#ffd666}
+.btn.dark{background:var(--pine);color:#fff}.btn.dark:hover{background:var(--pine2)}
+.btn.line{background:#fff;border:1px solid var(--line);font-weight:600}.btn.line:hover{background:var(--mint)}
+.btn.sm{padding:7px 13px;min-height:38px;font-size:14px}
+.btn:disabled{background:var(--offbg);color:var(--off);cursor:default}
+.st{display:inline-block;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:650;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.wait{background:var(--waitbg);color:var(--wait)}.st.off{background:var(--offbg);color:var(--off)}
+.list{border:1px solid var(--line);border-radius:18px}
+.item{display:flex;gap:14px;align-items:center;padding:15px 18px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .g{flex:1;min-width:0}
+.item b{display:block}
+.empty{padding:26px 18px;color:var(--mut)}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.kpi div{background:var(--mint);border-radius:14px;padding:12px 18px;min-width:130px;flex:1}
+.kpi b{display:block;font-size:27px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mut)}
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+select,input:not([type=checkbox]){border:1px solid #a9c2bc;border-radius:11px;padding:10px 13px;background:#fff;min-height:46px;width:100%}
+.tools select{flex:1;min-width:230px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;background:var(--mint)}
+th,td{padding:12px 15px;vertical-align:middle}
+td{border-top:1px solid var(--line)}
+td small{display:block;color:var(--mut);font-size:13px}
+.chk{width:24px;height:24px;accent-color:var(--pine);margin:0;flex:none}
+dialog{border:0;border-radius:20px;padding:0;width:min(500px,calc(100vw - 24px));color:var(--ink);max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:#06201ecc}
+form{padding:24px}
+form h2{margin:0 0 6px}
+form p{margin:0 0 16px;color:var(--mut);font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:13px}
+label input{margin-top:4px;font-weight:400}
+label.c{display:flex;gap:11px;font-weight:400;align-items:flex-start}
+.par{background:var(--waitbg);border-radius:14px;padding:15px 15px 3px;margin-bottom:15px}
+.par p{color:var(--wait);margin-bottom:11px;font-size:14px}
+.err{color:var(--coral);font-size:14px;font-weight:600;min-height:21px}
+.act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:13px;padding:12px 20px;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{padding-top:18px;padding-bottom:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:640px){.wrap{padding:0 16px}.role{margin:0;width:100%;order:3}.role button{flex:1}.lang{margin-left:auto}.demo{display:none}.grid{grid-template-columns:1fr}
+.item{flex-wrap:wrap}.item .g{flex-basis:60%}
+.guide .wrap{flex-direction:column;align-items:flex-start;gap:6px}
+.scroll{border:0;overflow:visible}table,tbody,tr,td{display:block}thead{display:none}
+tr{border:1px solid var(--line);border-radius:16px;padding:8px 0;margin-bottom:12px}
+td{border:0;padding:7px 16px;display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:right}
+td::before{content:attr(data-l);color:var(--mut);font-size:14px;text-align:left}
+td:first-child{font-size:17px;font-weight:700;text-align:left}td:first-child::before{display:none}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="logo"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9.5l4 4L15 4" stroke="#0b3d3a" stroke-width="3" fill="none"/></svg></i><span data-t="brand"></span></div><span class="demo" data-t="demo"></span>
+<div class="sw role" role="group"><button data-role="me"></button><button data-role="team"></button></div>
+<div class="sw lang" role="group"><button data-lang="ru" lang="ru">RU</button><button data-lang="de" lang="de">DE</button></div>
+</div></header>
+<div class="guide"><div class="wrap" id="guide"></div></div>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap"><span data-t="foot"></span><button class="btn line sm" id="reset" data-t="reset"></button></div></footer>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+const T={ru:{brand:'Место встречи',demo:'демо, данные вымышленные',me:'Участник',team:'Команда',foot:'Демонстрация. Имена и мероприятия вымышлены, введённые данные остаются только в вашем браузере.',reset:'Начать заново',
+g:'Попробуйте за минуту:',g1:'запишитесь, указав возраст до 16 лет',g2:'в разделе «Команда» отметьте согласие родителей',g3:'на сегодняшнем мероприятии отметьте, кто пришёл',g4:'скачайте список для Excel',
+h1:'Ближайшие мероприятия',lead:'Регистрируетесь один раз, дальше записываетесь одной кнопкой.',all:'Все',seats:n=>'Свободно мест: '+n,full:'Мест нет',book:'Записаться',booked:'Вы записаны',
+my:'Мои записи',none:'Пока записей нет. Выберите мероприятие выше.',cancel:'Отменить',profile:'Мои данные',edit:'Изменить',
+ok:'Подтверждена',wait:'Ждёт согласия родителей',off:'Отменена',
+regH:'Регистрация',regP:'Заполните один раз. На следующие мероприятия данные вводить не нужно.',editH:'Мои данные',editP:'Изменения увидит команда проекта.',name:'Имя и фамилия',birth:'Дата рождения',mail:'Эл. почта',
+parP:'Участникам до 16 лет нужно согласие родителей. Запись сохранится и подтвердится, когда команда его получит.',pname:'Имя родителя',pmail:'Эл. почта родителя',agree:'Согласен(на) на обработку данных для записи на мероприятия',back:'Закрыть',save:'Сохранить',go:'Зарегистрироваться и записаться',
+eAll:'Заполните все поля.',eMail:'Проверьте адрес эл. почты.',eBirth:'Проверьте дату рождения.',eAgree:'Без согласия на обработку данных записать нельзя.',
+tOk:'Вы записаны. Место подтверждено.',tWait:'Запись сохранена. Ждём согласия родителей.',tCancel:'Запись отменена, место снова свободно.',tSave:'Данные сохранены.',tCons:'Согласие отмечено, записи подтверждены.',tRev:'Согласие отозвано, будущие записи снова ждут подтверждения.',tCsv:'Файл скачан, он открывается в Excel.',tSeat:'На это мероприятие мест уже нет.',
+teamH:'Участники мероприятия',teamLead:'Список собирается сам из записей на сайте.',ev:'Мероприятие',csv:'Скачать для Excel',
+kAll:'записано',kOk:'подтверждено',kWait:'ждут согласия',kCame:'пришли',cN:'Участник',cA:'Возраст',cC:'Согласие родителей',cS:'Запись',cP:'Присутствие',cB:'Записей',yrs:'лет',need:'Отметить согласие',noneed:'Не требуется',got:'Получено',revoke:'Отозвать',
+base:'База участников',nobody:'На это мероприятие ещё никто не записался.',came:'Был(а)',yes:'да',no:'нет',date:'Дата согласия',evs:'Мероприятия',fut:'после начала',
+cats:{art:'Творчество',sport:'Спорт',edu:'Обучение',trip:'Поездки'}},
+de:{brand:'Treffpunkt',demo:'Demo mit erfundenen Daten',me:'Teilnehmer',team:'Team',foot:'Demonstration. Namen und Veranstaltungen sind erfunden, Ihre Eingaben bleiben nur in Ihrem Browser.',reset:'Neu starten',
+g:'In einer Minute testen:',g1:'anmelden mit einem Alter unter 16',g2:'im Bereich „Team“ die Einwilligung der Eltern eintragen',g3:'bei der heutigen Veranstaltung die Anwesenheit eintragen',g4:'Liste für Excel herunterladen',
+h1:'Nächste Veranstaltungen',lead:'Einmal registrieren, danach mit einem Klick anmelden.',all:'Alle',seats:n=>'Freie Plätze: '+n,full:'Ausgebucht',book:'Anmelden',booked:'Angemeldet',
+my:'Meine Anmeldungen',none:'Noch keine Anmeldungen. Wählen Sie oben eine Veranstaltung.',cancel:'Absagen',profile:'Meine Daten',edit:'Ändern',
+ok:'Bestätigt',wait:'Einwilligung der Eltern fehlt',off:'Abgesagt',
+regH:'Registrierung',regP:'Nur einmal ausfüllen. Für weitere Veranstaltungen sind keine Angaben mehr nötig.',editH:'Meine Daten',editP:'Das Projektteam sieht die Änderungen.',name:'Vor- und Nachname',birth:'Geburtsdatum',mail:'E-Mail',
+parP:'Unter 16 Jahren ist die Einwilligung der Eltern nötig. Die Anmeldung wird gespeichert und bestätigt, sobald sie dem Team vorliegt.',pname:'Name eines Elternteils',pmail:'E-Mail eines Elternteils',agree:'Ich stimme der Verarbeitung meiner Daten für die Anmeldung zu',back:'Schließen',save:'Speichern',go:'Registrieren und anmelden',
+eAll:'Bitte alle Felder ausfüllen.',eMail:'Bitte die E-Mail-Adresse prüfen.',eBirth:'Bitte das Geburtsdatum prüfen.',eAgree:'Ohne Zustimmung ist keine Anmeldung möglich.',
+tOk:'Sie sind angemeldet. Ihr Platz ist bestätigt.',tWait:'Anmeldung gespeichert. Die Einwilligung der Eltern fehlt noch.',tCancel:'Anmeldung abgesagt, der Platz ist wieder frei.',tSave:'Daten gespeichert.',tCons:'Einwilligung eingetragen, Anmeldungen bestätigt.',tRev:'Einwilligung widerrufen, künftige Anmeldungen sind wieder offen.',tCsv:'Datei heruntergeladen, sie lässt sich in Excel öffnen.',tSeat:'Diese Veranstaltung ist inzwischen ausgebucht.',
+teamH:'Teilnehmer der Veranstaltung',teamLead:'Die Liste entsteht automatisch aus den Anmeldungen.',ev:'Veranstaltung',csv:'Für Excel herunterladen',
+kAll:'angemeldet',kOk:'bestätigt',kWait:'Einwilligung fehlt',kCame:'anwesend',cN:'Teilnehmer',cA:'Alter',cC:'Einwilligung der Eltern',cS:'Anmeldung',cP:'Anwesenheit',cB:'Anmeldungen',yrs:'Jahre',need:'Einwilligung eintragen',noneed:'Nicht nötig',got:'Liegt vor',revoke:'Widerrufen',
+base:'Alle Teilnehmer',nobody:'Noch keine Anmeldungen für diese Veranstaltung.',came:'War da',yes:'ja',no:'nein',date:'Datum der Einwilligung',evs:'Veranstaltungen',fut:'nach Beginn',
+cats:{art:'Kreatives',sport:'Sport',edu:'Lernen',trip:'Ausflüge'}}};
+const COL={art:'#b23a6f',sport:'#c4481f',edu:'#1f6f8b',trip:'#3d7a34'};
+const EV=[
+{id:'e0',o:0,h:'00:00',cat:'edu',cap:12,ru:['Медиа-мастерская: снимаем ролик','Молодёжный центр','Снимаем и монтируем короткий ролик на телефон.'],de:['Medienwerkstatt: Wir drehen ein Video','Jugendzentrum','Wir drehen und schneiden ein kurzes Video mit dem Handy.']},
+{id:'e1',o:5,h:'16:00',cat:'art',cap:15,ru:['Граффити-воркшоп','Двор молодёжного центра','Краски и защитные маски даём на месте.'],de:['Graffiti-Workshop','Hof des Jugendzentrums','Farben und Schutzmasken gibt es vor Ort.']},
+{id:'e2',o:9,h:'11:00',cat:'sport',cap:20,ru:['Турнир по стритболу 3×3','Спортплощадка у парка','Можно прийти командой или найти её на месте.'],de:['Streetball-Turnier 3×3','Sportplatz am Park','Kommt als Team oder findet eins vor Ort.']},
+{id:'e3',o:13,h:'17:30',cat:'edu',cap:4,ru:['Языковое кафе','Библиотека, 2 этаж','Говорим по-немецки и помогаем друг другу.'],de:['Sprachcafé','Bibliothek, 2. Etage','Wir sprechen Deutsch und helfen einander.']},
+{id:'e4',o:20,h:'09:00',cat:'trip',cap:25,ru:['Поездка в скалодром','Сбор у вокзала','Инструктор и снаряжение включены.'],de:['Ausflug in die Kletterhalle','Treffpunkt am Bahnhof','Trainer und Ausrüstung sind dabei.']}];
+const KEY='fh-youth-demo-1',$=(s,r=document)=>r.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const born=(y,n)=>{const d=day(-n);d.setFullYear(d.getFullYear()-y);return iso(d)};
+const age=b=>{const [y,m,d]=b.split('-').map(Number),n=new Date();return n.getFullYear()-y-((n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))?1:0)};
+const seed=()=>({lang:'ru',role:'me',cat:'all',ev:'e0',me:null,done:{},p:[
+{id:'p1',n:'Мария Вебер',nd:'Maria Weber',b:born(17,80),m:'maria@example.org'},{id:'p2',n:'Лукас Нойман',nd:'Lukas Neumann',b:born(14,40),m:'lukas@example.org',pn:'Анна Нойман',pnd:'Anna Neumann',pm:'anna@example.org',c:iso(day(-6))},
+{id:'p3',n:'София Браун',nd:'Sofia Braun',b:born(15,120),m:'sofia@example.org',pn:'Пётр Браун',pnd:'Peter Braun',pm:'peter@example.org'},{id:'p4',n:'Артём Шульц',nd:'Artem Schulz',b:born(19,15),m:'artem@example.org'},{id:'p5',n:'Эмилия Фукс',nd:'Emilia Fuchs',b:born(16,200),m:'emilia@example.org'}],
+b:[['p1','e0',1],['p2','e0',1],['p4','e0',0],['p5','e0',0],['p3','e1'],['p1','e1'],['p2','e2'],['p4','e2'],['p5','e2'],['p1','e3'],['p2','e3'],['p4','e3'],['p5','e3'],['p3','e4'],['p1','e4']].map(([p,e,a])=>({p,e,a:!!a,x:false}))});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.p)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=()=>T[S.lang],P=id=>S.p.find(x=>x.id===id),E=id=>EV.find(x=>x.id===id),minor=p=>age(p.b)<16;
+const ok=p=>!minor(p)||!!p.c,st=b=>b.x?'off':ok(P(b.p))?'ok':'wait';
+const nm=p=>S.lang==='de'&&p.nd||p.n,pnm=p=>S.lang==='de'&&p.pnd||p.pn;
+const act=e=>S.b.filter(b=>b.e===e&&!b.x),left=e=>E(e).cap-act(e).length;
+const loc=()=>S.lang==='de'?'de-DE':'ru-RU',fmt=(d,o)=>d.toLocaleDateString(loc(),o),fd=s=>fmt(new Date(s+'T12:00'),{day:'2-digit',month:'2-digit',year:'numeric'});
+const evd=e=>fmt(day(e.o),{day:'numeric',month:'long'})+(e.o?', '+e.h:'');
+const chip=s=>`<span class="st ${s}">${t()[s]}</span>`;
+function toast(m){const x=$('#toast');x.textContent=m;x.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>x.classList.remove('on'),3200)}
+function dateBox(e){return `<div class="date" style="--c:${COL[e.cat]}"><small>${esc(fmt(day(e.o),{month:'short'}).replace('.',''))}</small><b>${day(e.o).getDate()}</b></div>`}
+function viewMe(){const L=t(),mine=S.me?S.b.filter(b=>b.p===S.me):[],me=S.me&&P(S.me);
+return `<h1>${L.h1}</h1><p class="lead">${L.lead}</p><div class="chips">${['all',...Object.keys(L.cats)].map(c=>`<button data-cat="${c}" aria-pressed="${S.cat===c}">${c==='all'?L.all:L.cats[c]}</button>`).join('')}</div>
+<div class="grid">${EV.filter(e=>e.o>0&&(S.cat==='all'||e.cat===S.cat)).map(e=>{const l=left(e.id),x=e[S.lang],has=mine.some(b=>b.e===e.id&&!b.x);
+return `<article class="ev"><div class="top">${dateBox(e)}<div><h3>${x[0]}</h3><p class="meta">${e.h}, ${x[1]}</p></div></div><p class="d">${x[2]}</p><div class="foot"><div class="seats">${l>0?L.seats(l):L.full}<i><u style="width:${100-100*l/e.cap}%"></u></i></div><button class="btn" data-book="${e.id}" ${has||l<1?'disabled':''}>${has?L.booked:l<1?L.full:L.book}</button></div></article>`}).join('')}</div>
+<h2>${L.my}</h2><div class="list">${mine.length?mine.map(b=>{const e=E(b.e);return `<div class="item">${dateBox(e)}<div class="g"><b>${e[S.lang][0]}</b><span class="meta">${evd(e)}</span></div>${chip(st(b))}${b.x?'':`<button class="btn line sm" data-cancel="${b.e}">${L.cancel}</button>`}</div>`}).join(''):`<div class="empty">${L.none}</div>`}</div>
+${me?`<h2>${L.profile}</h2><div class="list"><div class="item"><div class="g"><b>${esc(me.n)}</b><span class="meta">${fd(me.b)}, ${esc(me.m)}</span></div><button class="btn line sm" data-edit>${L.edit}</button></div></div>`:''}`}
+function consent(p){const L=t();return !minor(p)?`<span class="meta">${L.noneed}</span>`:p.c?`<span>${L.got} ${fd(p.c)} <button class="btn line sm" data-rev="${p.id}">${L.revoke}</button></span>`:`<button class="btn sm" data-cons="${p.id}">${L.need}</button>`}
+function viewTeam(){const L=t(),e=E(S.ev),r=act(e.id),started=e.o<=0,n=s=>r.filter(b=>st(b)===s).length;
+return `<h1>${L.teamH}</h1><p class="lead">${L.teamLead}</p><div class="tools"><select id="ev" aria-label="${L.ev}">${EV.map(x=>`<option value="${x.id}" ${x.id===S.ev?'selected':''}>${evd(x)}: ${x[S.lang][0]}</option>`).join('')}</select><button class="btn dark" data-csv="ev">${L.csv}</button></div>
+<div class="kpi">${[[r.length,L.kAll],[n('ok'),L.kOk],[n('wait'),L.kWait],[r.filter(b=>b.a).length,L.kCame]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+${r.length?`<div class="scroll"><table><thead><tr>${[L.cN,L.cA,L.cC,L.cS,L.cP].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(b=>{const p=P(b.p),s=st(b);return `<tr><td data-l="${L.cN}"><div>${esc(nm(p))}<small>${esc(p.m)}</small></div></td><td data-l="${L.cA}">${age(p.b)}</td><td data-l="${L.cC}">${consent(p)}</td><td data-l="${L.cS}">${chip(s)}</td><td data-l="${L.cP}">${started&&s==='ok'?`<input type="checkbox" class="chk" data-came="${p.id}" aria-label="${L.came}: ${esc(nm(p))}" ${b.a?'checked':''}>`:`<span class="meta">${started?'':L.fut}</span>`}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="list"><div class="empty">${L.nobody}</div></div>`}
+<h2>${L.base}</h2><div class="tools" style="margin-bottom:14px"><button class="btn line" data-csv="all">${L.csv}</button></div><div class="scroll"><table><thead><tr>${[L.cN,L.cA,L.cC,L.cB].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${S.p.map(p=>`<tr><td data-l="${L.cN}"><div>${esc(nm(p))}<small>${esc(p.m)}</small></div></td><td data-l="${L.cA}">${age(p.b)}</td><td data-l="${L.cC}">${consent(p)}</td><td data-l="${L.cB}">${S.b.filter(b=>b.p===p.id&&!b.x).length}</td></tr>`).join('')}</tbody></table></div>`}
+function draw(){const L=t();document.documentElement.lang=S.lang;document.querySelectorAll('[data-t]').forEach(x=>x.textContent=L[x.dataset.t]);
+document.querySelectorAll('[data-role]').forEach(x=>{x.textContent=L[x.dataset.role];x.setAttribute('aria-pressed',S.role===x.dataset.role)});document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',S.lang===x.dataset.lang));
+$('#guide').innerHTML=`<b>${L.g}</b>`+[1,2,3,4].map(i=>`<span class="${S.done[i]?'done':''}"><em>${S.done[i]?'✓':i}</em>${L['g'+i]}</span>`).join('');
+$('#app').innerHTML=S.role==='me'?viewMe():viewTeam();save()}
+function book(e){if(left(e)<1){toast(t().tSeat);return draw()}const o=S.b.find(b=>b.p===S.me&&b.e===e);if(o)o.x=false;else S.b.push({p:S.me,e,a:false,x:false});const w=!ok(P(S.me));if(minor(P(S.me)))S.done[1]=1;S.ev=e;draw();toast(w?t().tWait:t().tOk)}
+function form(e){const L=t(),p=S.me?P(S.me):{n:'',b:'',m:'',pn:'',pm:''},d=$('#dlg');
+d.innerHTML=`<form novalidate><h2>${S.me?L.editH:L.regH}</h2><p>${S.me?L.editP:L.regP}</p><label>${L.name}<input name="n" autocomplete="name" maxlength="80" value="${esc(p.n)}"></label><label>${L.birth}<input name="b" type="date" max="${iso(day(0))}" value="${p.b}"></label><label>${L.mail}<input name="m" type="email" maxlength="120" value="${esc(p.m)}"></label>
+<div class="par" hidden><p>${L.parP}</p><label>${L.pname}<input name="pn" maxlength="80" value="${esc(p.pn||'')}"></label><label>${L.pmail}<input name="pm" type="email" maxlength="120" value="${esc(p.pm||'')}"></label></div>
+${S.me?'':`<label class="c"><input type="checkbox" class="chk" name="g"><span>${L.agree}</span></label>`}<div class="err" role="alert"></div><div class="act"><button type="button" class="btn line" data-close>${L.back}</button><button class="btn">${S.me?L.save:L.go}</button></div></form>`;
+const f=$('form',d),el=f.elements,valid=b=>/^\d{4}-\d\d-\d\d$/.test(b)&&age(b)>=3&&age(b)<100,tg=()=>$('.par',f).hidden=!(valid(el.b.value)&&age(el.b.value)<16);tg();el.b.oninput=tg;
+f.onsubmit=ev=>{ev.preventDefault();const v=k=>el[k].value.trim(),kid=!$('.par',f).hidden,er=m=>$('.err',f).textContent=m,ml=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if(!v('n')||!v('b')||!v('m')||(kid&&(!v('pn')||!v('pm'))))return er(L.eAll);if(!valid(v('b')))return er(L.eBirth);if(!ml.test(v('m'))||(kid&&!ml.test(v('pm'))))return er(L.eMail);if(!S.me&&!el.g.checked)return er(L.eAgree);
+const q={n:v('n'),b:v('b'),m:v('m'),pn:kid?v('pn'):'',pm:kid?v('pm'):''};d.close();if(S.me){Object.assign(P(S.me),q);draw();toast(L.tSave)}else{S.me='me';S.p.push({id:'me',...q});book(e)}};
+d.showModal()}
+/* Minimal .xlsx writer: styled header, widths, filter, frozen row, real dates.
+   Cell: string | number | {d:'YYYY-MM-DD'} | {v:'text', s:'ok'|'wait'} */
+function xlsx(rows,sheet){
+const x=s=>String(s??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const col=i=>String.fromCharCode(65+i),n=rows[0].length,last=col(n-1)+rows.length;
+const serial=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5)};
+const txt=c=>c&&c.d?'00.00.0000':String((c&&c.v)??c??'');
+const cell=(c,r,i)=>{const a=' r="'+col(i)+(r+1)+'"';
+if(c&&c.d)return '<c'+a+' s="2"><v>'+serial(c.d)+'</v></c>';
+if(typeof c==='number')return '<c'+a+' s="6"><v>'+c+'</v></c>';
+const s=r===0?1:c&&c.s==='ok'?3:c&&c.s==='wait'?4:5;
+return '<c'+a+' s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+x(txt(c))+'</t></is></c>'};
+const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='http://schemas.openxmlformats.org/',W='xmlns="'+M+'spreadsheetml/2006/main"',R=M+'officeDocument/2006/relationships',PR=M+'package/2006/relationships',C='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+const nm=x(sheet.replace(/[\[\]:*?\/\\']/g,' ').slice(0,31));
+const fill=c=>'<fill><patternFill patternType="solid"><fgColor rgb="FF'+c+'"/></patternFill></fill>';
+const font=(c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="11"/>'+(c?'<color rgb="FF'+c+'"/>':'')+'<name val="Calibri"/></font>';
+const xf=(f,l,m,al)=>'<xf numFmtId="'+m+'" fontId="'+f+'" fillId="'+l+'" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment '+al+'vertical="center"/></xf>';
+const side=['left','right','top','bottom'].map(k=>'<'+k+' style="thin"><color rgb="FFD5E4DF"/></'+k+'>').join('');
+const files={
+'[Content_Types].xml':H+'<Types xmlns="'+M+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+C+'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+C+'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="'+C+'styles+xml"/></Types>',
+'_rels/.rels':H+'<Relationships xmlns="'+PR+'"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+'xl/workbook.xml':H+'<workbook '+W+' xmlns:r="'+R+'"><sheets><sheet name="'+nm+'" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\''+nm+'\'!$A$1:$'+col(n-1)+'$'+rows.length+'</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">\''+nm+'\'!$1:$1</definedName></definedNames></workbook>',
+'xl/_rels/workbook.xml.rels':H+'<Relationships xmlns="'+PR+'"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/styles" Target="styles.xml"/></Relationships>',
+'xl/styles.xml':H+'<styleSheet '+W+'><numFmts count="1"><numFmt numFmtId="164" formatCode="dd\\.mm\\.yyyy"/></numFmts><fonts count="4">'+font('')+font('FFFFFF',1)+font('17774F',1)+font('8A5A00',1)+'</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fill('0B3D3A')+fill('DCF3E6')+fill('FFF0C9')+'</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>'+side+'<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(1,2,0,'')+xf(0,0,164,'horizontal="center" ')+xf(2,3,0,'')+xf(3,4,0,'')+xf(0,0,0,'')+xf(0,0,0,'horizontal="center" ')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+'xl/worksheets/sheet1.xml':H+'<worksheet '+W+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+rows[0].map((_,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(95,Math.max(10,...rows.map((r,k)=>txt(r[i]).length*1.15+(k?3:6)))).toFixed(1)+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((r,k)=>'<row r="'+(k+1)+'" ht="'+(k?21:28)+'" customHeight="1">'+r.map((c,i)=>cell(c,k,i)).join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+last+'"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>'};
+const enc=new TextEncoder(),tab=Array.from({length:256},(_,k)=>{for(let j=0;j<8;j++)k=k&1?0xedb88320^(k>>>1):k>>>1;return k>>>0});
+const crc=b=>{let c=0xffffffff;for(const v of b)c=tab[(c^v)&255]^(c>>>8);return (c^0xffffffff)>>>0};
+const pack=(size,list)=>{const v=new DataView(new ArrayBuffer(size));for(const [p,val,s] of list)s===4?v.setUint32(p,val,true):v.setUint16(p,val,true);return v};
+const out=[],cen=[];let off=0,cl=0,q=0;
+for(const k in files){const f=enc.encode(k),b=enc.encode(files[k]),c=crc(b);
+out.push(pack(30,[[0,0x04034b50,4],[4,20,2],[6,0x800,2],[12,0x5c21,2],[14,c,4],[18,b.length,4],[22,b.length,4],[26,f.length,2]]),f,b);
+cen.push(pack(46,[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x800,2],[14,0x5c21,2],[16,c,4],[20,b.length,4],[24,b.length,4],[28,f.length,2],[42,off,4]]),f);
+off+=30+f.length+b.length;cl+=46+f.length;q++}
+return new Blob([...out,...cen,pack(22,[[0,0x06054b50,4],[8,q,2],[10,q,2],[12,cl,4],[16,off,4]])],{type:C+'sheet'})}
+function list(kind){const L=t(),D=s=>s?{d:s}:'',c=p=>minor(p)?(p.c?{v:L.yes,s:'ok'}:{v:L.no,s:'wait'}):L.noneed;let r,name,sh;
+if(kind==='ev'){const e=E(S.ev);sh=e[S.lang][0];name=(S.lang==='de'?'teilnehmer-':'uchastniki-')+iso(day(e.o));
+r=[[L.cN,L.birth,L.cA,L.mail,L.pname,L.pmail,L.cC,L.date,L.cS,L.cP],...act(e.id).map(b=>{const p=P(b.p),s=st(b);return [nm(p),D(p.b),age(p.b),p.m,pnm(p),p.pm,c(p),D(minor(p)&&p.c),{v:L[s],s},b.a?{v:L.yes,s:'ok'}:E(b.e).o>0||s!=='ok'?'':L.no]})]}
+else{sh=L.base;name=S.lang==='de'?'teilnehmer-alle':'baza-uchastnikov';
+r=[[L.cN,L.birth,L.cA,L.mail,L.pname,L.pmail,L.cC,L.date,L.evs],...S.p.map(p=>[nm(p),D(p.b),age(p.b),p.m,pnm(p),p.pm,c(p),D(minor(p)&&p.c),S.b.filter(b=>b.p===p.id&&!b.x).map(b=>E(b.e)[S.lang][0]).join(', ')])]}
+const a=document.createElement('a');a.href=URL.createObjectURL(xlsx(r,sh));a.download=name+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);S.done[4]=1;draw();toast(L.tCsv)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.role){S.role=d.role;draw();scrollTo(0,0)}else if(d.lang){S.lang=d.lang;$('#toast').classList.remove('on');draw()}else if(d.cat){S.cat=d.cat;draw()}
+else if(d.book)S.me?book(d.book):form(d.book);else if(d.cancel){S.b.find(x=>x.p===S.me&&x.e===d.cancel).x=true;draw();toast(t().tCancel)}
+else if('edit' in d)form();else if('close' in d)$('#dlg').close();
+else if(d.cons){P(d.cons).c=iso(day(0));S.done[2]=1;draw();toast(t().tCons)}else if(d.rev){P(d.rev).c='';draw();toast(t().tRev)}
+else if(d.csv)list(d.csv);else if(b.id==='reset'){const l=S.lang;S=seed();S.lang=l;draw();scrollTo(0,0)}});
+document.addEventListener('change',ev=>{const x=ev.target;if(x.id==='ev'){S.ev=x.value;draw()}else if(x.dataset.came){S.b.find(b=>b.p===x.dataset.came&&b.e===S.ev).a=x.checked;S.done[3]=1;draw()}});
+draw();
+</script>
+</body>
+</html>
